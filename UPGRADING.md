@@ -1,3 +1,26 @@
+## 3.2.0 > 3.2.1
+
+### Flutter 3.44.0 or higher
+
+The plugin now requires Flutter 3.44.0, the first stable version that supports Android Gradle Plugin 9.1 and enables Swift Package Manager by default.
+
+### iOS: Swift Package Manager is now required
+
+The iAdvize iOS SDK 3.2.1 is only distributed through Swift Package Manager (SPM), so the plugin no longer ships a podspec and CocoaPods is no longer supported. If your app can't use SPM yet, stay on plugin 3.2.0.
+
+- SPM is enabled by default from Flutter 3.44.0. If you turned it off, turn it back on with `flutter config --enable-swift-package-manager`.
+- Plugins of your app that don't support SPM yet keep installing through CocoaPods: Flutter uses both side by side.
+- The minimum iOS version is unchanged (15.0).
+
+### Android: Android Gradle Plugin 9.1 and Kotlin 2.3 or higher
+
+The iAdvize Android SDK 3.2.2 requires, in your app's `settings.gradle.kts`:
+
+- **Android Gradle Plugin 9.1 or higher** (`com.android.application`).
+- **Kotlin 2.3 or higher** (`org.jetbrains.kotlin.android`).
+
+AGP 9 can compile Kotlin itself (`android.builtInKotlin=true`), but Flutter only supports it from 3.47.0. On Flutter 3.44 to 3.46, keep `android.builtInKotlin=false` in `gradle.properties`, as Flutter's migrator sets it. The example app uses built-in Kotlin, so it needs Flutter 3.47.0 or higher.
+
 ## 3.1.0 > 3.2.0
 
 ### Android: your app must compile against SDK 37

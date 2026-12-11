@@ -1,3 +1,34 @@
+# 3.2.1 (Jonchée)
+
+### Release date 2026/12/11
+
+**Features**
+
+- **AI disclosure**. While the respondent is a bot, the conversation footer shows "You're chatting with an AI" (EU AI Act compliance).
+- **Unread messages**.
+  - The chat button badge shows how many respondent messages arrived while the chatbox was closed.
+  - When the chatbox opens, a divider sits above the first unread message, and the conversation scrolls to it.
+
+**Bug fixes**
+
+- (Android) Fix a crash at the first use of the SDK when the device language has a three-letter code, such as Filipino (`fil`), Hawaiian (`haw`) or Cantonese (`yue`).
+- (Android) Fix two conversations being created, and `onOngoingConversationUpdated` emitting twice, when the visitor sent two messages in a row before the first conversation was created.
+- (Android) Fix the error screen shown after a logout or a chatbox close while the connection was still opening.
+- (Android) Fix `onReceiveNewMessage` emitting old messages again each time the SDK joined a conversation.
+- (Android) Fix multiple visitor messages sent in a quick row, sometimes being received in a different order.
+- (iOS) Fix various potential data races and thread safety issues.
+
+**Dependencies**
+
+- (iOS) The plugin is now distributed through Swift Package Manager only. CocoaPods is no longer supported. See `UPGRADING.md`.
+
+This version requires Flutter 3.44.0 or higher, with Swift Package Manager on iOS, and Android Gradle Plugin 9.1 and Kotlin 2.3 or higher on Android. Apps that build iOS with CocoaPods must stay on 3.2.0.
+
+- iAdvize iOS SDK `3.2.0` > `3.2.1`
+- iAdvize Android SDK `3.2.1` > `3.2.2`
+- Gradle `9.7.1` > `9.9.3`
+- Kotlin `2.3.21` > `2.4.21`
+
 # 3.2.0 (Jonchée)
 
 ### Release date 2026/09/14
